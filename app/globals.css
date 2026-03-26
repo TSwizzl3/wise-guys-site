@@ -1,26 +1,737 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --wg-text: #f5ead8;
+  --wg-text-soft: rgba(245, 234, 216, 0.78);
+  --wg-text-faint: rgba(245, 234, 216, 0.58);
+  --wg-gold: #f4ba43;
+  --wg-gold-strong: #ffb11a;
+  --wg-blue: #45cfff;
+  --wg-success: #9be7a7;
+  --wg-error: #ff9a9a;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  margin: 0;
+  color: var(--wg-text);
   font-family: Arial, Helvetica, sans-serif;
+  background:
+    linear-gradient(rgba(6, 6, 6, 0.76), rgba(6, 6, 6, 0.9)),
+    url("/brand/wise-guys-bg.jpg");
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.wg-page {
+  min-height: 100vh;
+  position: relative;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0)),
+    radial-gradient(circle at 50% 20%, rgba(255, 177, 35, 0.03), transparent 22%);
+}
+
+.wg-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  background:
+    radial-gradient(circle at 15% 25%, rgba(69, 207, 255, 0.08), transparent 14%),
+    radial-gradient(circle at 75% 22%, rgba(255, 177, 35, 0.08), transparent 16%),
+    radial-gradient(circle at 35% 70%, rgba(69, 207, 255, 0.07), transparent 14%),
+    radial-gradient(circle at 82% 78%, rgba(255, 177, 35, 0.08), transparent 16%);
+  mix-blend-mode: screen;
+}
+
+.wg-shell {
+  width: min(1180px, calc(100% - 28px));
+  margin: 0 auto;
+}
+
+.wg-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(5, 5, 5, 0.86);
+  border-bottom: 1px solid rgba(255, 183, 58, 0.12);
+  backdrop-filter: blur(14px);
+}
+
+.wg-header-inner {
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.wg-brand {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.wg-wordmark {
+  width: auto;
+  height: 72px;
+  max-width: min(56vw, 720px);
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 0 12px rgba(255, 177, 35, 0.16));
+}
+
+.wg-nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--wg-text-soft);
+}
+
+.wg-nav a:hover {
+  color: var(--wg-gold);
+}
+
+.wg-cta,
+.wg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 13px 20px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  transition: 0.2s ease;
+  border: 0;
+  cursor: pointer;
+}
+
+.wg-cta,
+.wg-btn-gold {
+  color: #161616;
+  background: linear-gradient(180deg, #ffd566 0%, #f0a916 100%);
+  box-shadow:
+    0 0 22px rgba(255, 177, 35, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.wg-btn-dark {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--wg-text);
+}
+
+.wg-btn-dark:hover,
+.wg-cta:hover,
+.wg-btn-gold:hover {
+  transform: translateY(-1px);
+}
+
+.wg-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.wg-hero {
+  position: relative;
+  padding: 36px 0 42px;
+  overflow: hidden;
+}
+
+.wg-electric-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.95;
+  background:
+    linear-gradient(115deg, transparent 0%, rgba(255, 177, 35, 0.04) 18%, transparent 36%),
+    linear-gradient(65deg, transparent 0%, rgba(69, 207, 255, 0.04) 20%, transparent 40%),
+    linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0));
+}
+
+.wg-electric-bg::before,
+.wg-electric-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.wg-electric-bg::before {
+  opacity: 0.38;
+  background-image:
+    linear-gradient(90deg, transparent 0%, rgba(255, 177, 35, 0.9) 48%, rgba(69, 207, 255, 0.95) 52%, transparent 56%),
+    linear-gradient(90deg, transparent 0%, rgba(69, 207, 255, 0.9) 47%, rgba(255, 177, 35, 0.95) 51%, transparent 55%),
+    linear-gradient(90deg, transparent 0%, rgba(255, 177, 35, 0.9) 46%, rgba(69, 207, 255, 0.95) 50%, transparent 54%);
+  background-size: 320px 3px, 260px 2px, 280px 2px;
+  background-position:
+    8% 18%,
+    78% 22%,
+    14% 74%;
+  filter: blur(0.4px) drop-shadow(0 0 8px rgba(69, 207, 255, 0.25));
+}
+
+.wg-electric-bg::after {
+  opacity: 0.2;
+  background-image:
+    radial-gradient(circle at 12% 20%, rgba(69, 207, 255, 0.95) 0 2px, transparent 3px),
+    radial-gradient(circle at 24% 24%, rgba(255, 177, 35, 0.95) 0 2px, transparent 3px),
+    radial-gradient(circle at 76% 22%, rgba(69, 207, 255, 0.95) 0 2px, transparent 3px),
+    radial-gradient(circle at 82% 84%, rgba(255, 177, 35, 0.95) 0 2px, transparent 3px);
+  filter: blur(2px);
+}
+
+.wg-hero-simple {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 24px;
+  align-items: center;
+  padding: 16px 0;
+}
+
+.wg-hero-copy {
+  max-width: 700px;
+}
+
+.wg-kicker {
+  display: inline-flex;
+  width: fit-content;
+  padding: 9px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(69, 207, 255, 0.18);
+  background: rgba(69, 207, 255, 0.08);
+  color: #9fe7ff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+
+.wg-hero-copy h1 {
+  margin: 16px 0 0;
+  font-size: clamp(2.8rem, 6vw, 5.1rem);
+  line-height: 0.94;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.wg-hero-copy p {
+  margin: 16px 0 0;
+  line-height: 1.72;
+  color: var(--wg-text-soft);
+  font-size: 1rem;
+}
+
+.wg-hero-copy-soft {
+  color: var(--wg-text-faint) !important;
+}
+
+.wg-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.wg-hero-logo-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+}
+
+.wg-hero-full-logo {
+  width: min(500px, 100%);
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter:
+    drop-shadow(0 0 22px rgba(255, 177, 35, 0.2))
+    drop-shadow(0 0 12px rgba(69, 207, 255, 0.12));
+}
+
+.wg-section {
+  padding: 34px 0 40px;
+  background: linear-gradient(rgba(8, 8, 8, 0.56), rgba(8, 8, 8, 0.68));
+}
+
+.wg-title-wrap {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.wg-title-line,
+.wg-footer-top {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 177, 35, 0.95),
+    rgba(69, 207, 255, 0.95),
+    rgba(255, 177, 35, 0.95),
+    transparent
+  );
+  box-shadow:
+    0 0 10px rgba(255, 177, 35, 0.22),
+    0 0 10px rgba(69, 207, 255, 0.15);
+}
+
+.wg-title {
+  margin: 0;
+  font-size: clamp(2rem, 4.2vw, 3.6rem);
+  line-height: 1;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #f6ead5;
+  text-align: center;
+}
+
+.wg-about-panel {
+  display: grid;
+  grid-template-columns: 0.68fr 1.32fr;
+  gap: 22px;
+  align-items: center;
+}
+
+.wg-about-image,
+.wg-mission-panel,
+.wg-service-card,
+.wg-contact-panel,
+.wg-testimonial-image-card {
+  border-radius: 20px;
+  border: 1px solid rgba(255, 183, 58, 0.16);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)),
+    rgba(13, 13, 15, 0.78);
+  box-shadow: 0 14px 42px rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(3px);
+}
+
+.wg-about-image.real-photo {
+  position: relative;
+  overflow: hidden;
+  min-height: 360px;
+  max-width: 340px;
+  width: 100%;
+  margin: 0 auto;
+  border-radius: 22px;
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.wg-owner-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.wg-about-text {
+  padding: 10px 4px;
+}
+
+.wg-about-label {
+  display: inline-flex;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(69, 207, 255, 0.18);
+  background: rgba(69, 207, 255, 0.08);
+  color: #9fe7ff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.wg-about-text h3,
+.wg-contact-copy h3 {
+  margin: 0;
+  font-size: clamp(1.55rem, 2.6vw, 2.5rem);
+  line-height: 1.08;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.wg-about-text p,
+.wg-mission-panel p,
+.wg-contact-copy p {
+  margin: 14px 0 0;
+  line-height: 1.72;
+  color: var(--wg-text-soft);
+}
+
+.wg-mission-panel {
+  padding: 24px;
+  text-align: center;
+}
+
+.wg-services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.wg-service-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 260px;
+}
+
+.wg-service-card-1,
+.wg-service-card-2,
+.wg-service-card-3,
+.wg-service-card-4 {
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.55)),
+    rgba(13, 13, 15, 0.82);
+}
+
+.wg-service-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, transparent 0%, rgba(255,177,35,0.05) 55%, transparent 100%);
+}
+
+.wg-service-content {
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+}
+
+.wg-service-content h3 {
+  margin: 0;
+  font-size: 1.22rem;
+  line-height: 1.08;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.wg-service-content ul {
+  margin: 14px 0 0;
+  padding-left: 18px;
+  color: var(--wg-text-soft);
+  line-height: 1.65;
+}
+
+.wg-reviews-section {
+  position: relative;
+}
+
+.wg-testimonial-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.wg-testimonial-image-card {
+  overflow: hidden;
+  padding: 0;
+}
+
+.wg-testimonial-full-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.wg-contact-panel {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 16px;
+  padding: 20px;
+}
+
+.wg-contact-copy {
+  padding: 4px;
+}
+
+.wg-contact-mini-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.wg-contact-mini-box {
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 183, 58, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.wg-contact-mini-box span {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--wg-blue);
+}
+
+.wg-contact-mini-box strong {
+  display: block;
+  margin-top: 8px;
+  line-height: 1.55;
+  color: var(--wg-text);
+}
+
+.wg-form-panel {
+  border-radius: 16px;
+  border: 1px solid rgba(255, 183, 58, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 16px;
+}
+
+.wg-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.wg-field {
+  display: grid;
+  gap: 8px;
+}
+
+.wg-field label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--wg-text-soft);
+}
+
+.wg-field input,
+.wg-field textarea {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 183, 58, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--wg-text);
+  padding: 12px 13px;
+  outline: none;
+}
+
+.wg-field input::placeholder,
+.wg-field textarea::placeholder {
+  color: rgba(245, 234, 216, 0.34);
+}
+
+.wg-field input:focus,
+.wg-field textarea:focus {
+  border-color: rgba(69, 207, 255, 0.35);
+  box-shadow: 0 0 0 3px rgba(69, 207, 255, 0.08);
+}
+
+.wg-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.wg-form-message {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.wg-form-message-success {
+  color: var(--wg-success);
+  border: 1px solid rgba(155, 231, 167, 0.25);
+  background: rgba(155, 231, 167, 0.08);
+}
+
+.wg-form-message-error {
+  color: var(--wg-error);
+  border: 1px solid rgba(255, 154, 154, 0.25);
+  background: rgba(255, 154, 154, 0.08);
+}
+
+.wg-footer {
+  padding: 20px 0 24px;
+  background: linear-gradient(rgba(7, 7, 7, 0.72), rgba(3, 3, 3, 0.88));
+}
+
+.wg-footer-top {
+  margin-bottom: 20px;
+}
+
+.wg-footer-main {
+  display: grid;
+  gap: 14px;
+}
+
+.wg-footer-wordmark-link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.wg-footer-wordmark {
+  width: auto;
+  height: 74px;
+  max-width: min(68vw, 700px);
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 0 10px rgba(255, 177, 35, 0.14));
+}
+
+.wg-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  text-align: center;
+  color: var(--wg-text-faint);
+  font-size: 0.86rem;
+}
+
+.wg-footer-divider {
+  opacity: 0.55;
+}
+
+.wg-credit-link {
+  color: var(--wg-text-soft);
+  transition: color 0.2s ease;
+}
+
+.wg-credit-link:hover {
+  color: var(--wg-gold);
+}
+
+@media (max-width: 1100px) {
+  .wg-hero-simple,
+  .wg-about-panel,
+  .wg-contact-panel,
+  .wg-services-grid,
+  .wg-testimonial-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .wg-wordmark {
+    max-width: min(60vw, 620px);
+  }
+
+  .wg-hero-logo-panel {
+    min-height: auto;
+    padding-top: 8px;
+  }
+
+  .wg-hero-full-logo {
+    width: min(430px, 100%);
+  }
+
+  .wg-about-image.real-photo {
+    min-height: 340px;
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 900px) {
+  .wg-nav {
+    display: none;
+  }
+
+  .wg-header-inner {
+    min-height: 76px;
+  }
+
+  .wg-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wg-wordmark {
+    height: 60px;
+    max-width: min(72vw, 520px);
+  }
+
+  .wg-footer-wordmark {
+    height: 60px;
+    max-width: min(76vw, 560px);
+  }
+
+  body {
+    background-attachment: scroll;
+  }
+}
+
+@media (max-width: 640px) {
+  .wg-shell {
+    width: min(1180px, calc(100% - 20px));
+  }
+
+  .wg-cta {
+    display: none;
+  }
+
+  .wg-title {
+    letter-spacing: 0.04em;
+  }
+
+  .wg-wordmark {
+    height: 46px;
+    max-width: min(82vw, 420px);
+  }
+
+  .wg-hero-copy h1 {
+    font-size: clamp(2.3rem, 10vw, 3.8rem);
+  }
+
+  .wg-hero-full-logo {
+    width: min(340px, 100%);
+  }
+
+  .wg-about-image.real-photo {
+    min-height: 300px;
+    max-width: 300px;
+  }
+
+  .wg-footer-wordmark {
+    height: 48px;
+    max-width: min(88vw, 420px);
+  }
+
+  .wg-footer-bottom {
+    gap: 6px;
+  }
 }
